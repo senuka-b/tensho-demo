@@ -56,6 +56,19 @@
     "next": "Next",
     "pageOf": "Page {page} of {total}"
   },
+  "compare": {
+    "title": "Compare vehicles",
+    "empty": "Select at least two vehicles to compare.",
+    "emptyCta": "Browse vehicles",
+    "add": "Add to comparison",
+    "remove": "Remove from comparison",
+    "clear": "Clear all",
+    "full": "You can compare up to 4 vehicles",
+    "price": "Price",
+    "year": "Year",
+    "status": "Availability",
+    "differentType": "—"
+  },
   "auth": {
     "loginTitle": "Welcome back",
     "loginSubtitle": "Log in to your account",

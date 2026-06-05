@@ -56,6 +56,19 @@
     "next": "Weiter",
     "pageOf": "Seite {page} von {total}"
   },
+  "compare": {
+    "title": "Fahrzeuge vergleichen",
+    "empty": "Wählen Sie mindestens zwei Fahrzeuge zum Vergleichen aus.",
+    "emptyCta": "Fahrzeuge ansehen",
+    "add": "Zum Vergleich hinzufügen",
+    "remove": "Aus dem Vergleich entfernen",
+    "clear": "Alle entfernen",
+    "full": "Sie können bis zu 4 Fahrzeuge vergleichen",
+    "price": "Preis",
+    "year": "Baujahr",
+    "status": "Verfügbarkeit",
+    "differentType": "—"
+  },
   "auth": {
     "loginTitle": "Willkommen zurück",
     "loginSubtitle": "Melden Sie sich an",
