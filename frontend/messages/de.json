@@ -56,6 +56,14 @@
     "next": "Weiter",
     "pageOf": "Seite {page} von {total}"
   },
+  "favorites": {
+    "title": "Favoriten",
+    "empty": "Noch keine Favoriten — tippen Sie auf das Herz, um ein Fahrzeug zu speichern.",
+    "emptyCta": "Fahrzeuge ansehen",
+    "add": "Zu Favoriten hinzufügen",
+    "remove": "Aus Favoriten entfernen",
+    "loginRequired": "Melden Sie sich an, um Favoriten zu speichern"
+  },
   "compare": {
     "title": "Fahrzeuge vergleichen",
     "empty": "Wählen Sie mindestens zwei Fahrzeuge zum Vergleichen aus.",

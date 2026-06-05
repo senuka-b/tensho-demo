@@ -2,7 +2,7 @@ package com.dealership.identity.internal.controller;
 
 import com.dealership.identity.internal.dto.LoginRequest;
 import com.dealership.identity.internal.dto.RegisterRequest;
-import com.dealership.identity.internal.dto.UserPrincipal;
+import com.dealership.identity.UserPrincipal;
 import com.dealership.identity.internal.dto.UserResponse;
 import com.dealership.identity.internal.service.AuthService;
 import com.dealership.identity.internal.web.JwtCookieAuthenticationFilter;

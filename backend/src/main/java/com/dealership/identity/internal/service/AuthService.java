@@ -1,6 +1,6 @@
 package com.dealership.identity.internal.service;
 
-import com.dealership.identity.internal.dto.UserPrincipal;
+import com.dealership.identity.UserPrincipal;
 import com.dealership.identity.internal.dto.UserResponse;
 import com.dealership.identity.internal.entity.AppUser;
 import com.dealership.identity.internal.entity.UserRole;
