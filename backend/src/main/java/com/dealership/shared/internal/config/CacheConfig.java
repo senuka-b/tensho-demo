@@ -1,4 +1,4 @@
-package com.dealership.shared.internal;
+package com.dealership.shared.internal.config;
 
 import org.springframework.cache.annotation.EnableCaching;
 import org.springframework.context.annotation.Configuration;

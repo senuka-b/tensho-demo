@@ -1,4 +1,4 @@
-package com.dealership.inventory.internal;
+package com.dealership.inventory.internal.entity;
 
 import com.dealership.inventory.AttributeDef;
 import jakarta.persistence.Column;
@@ -16,7 +16,7 @@ import org.hibernate.type.SqlTypes;
 
 @Entity
 @Table(name = "vehicle_type")
-class VehicleType {
+public class VehicleType {
 
     @Id
     @GeneratedValue(strategy = GenerationType.IDENTITY)
@@ -40,37 +40,37 @@ class VehicleType {
     protected VehicleType() {
     }
 
-    VehicleType(String typeKey, Map<String, String> labels, List<AttributeDef> attributeSchema) {
+    public VehicleType(String typeKey, Map<String, String> labels, List<AttributeDef> attributeSchema) {
         this.typeKey = typeKey;
         this.labels = labels;
         this.attributeSchema = attributeSchema;
     }
 
-    Long getId() {
+    public Long getId() {
         return id;
     }
 
-    String getTypeKey() {
+    public String getTypeKey() {
         return typeKey;
     }
 
-    Map<String, String> getLabels() {
+    public Map<String, String> getLabels() {
         return labels;
     }
 
-    void setLabels(Map<String, String> labels) {
+    public void setLabels(Map<String, String> labels) {
         this.labels = labels;
     }
 
-    List<AttributeDef> getAttributeSchema() {
+    public List<AttributeDef> getAttributeSchema() {
         return attributeSchema;
     }
 
-    void setAttributeSchema(List<AttributeDef> attributeSchema) {
+    public void setAttributeSchema(List<AttributeDef> attributeSchema) {
         this.attributeSchema = attributeSchema;
     }
 
-    OffsetDateTime getCreatedAt() {
+    public OffsetDateTime getCreatedAt() {
         return createdAt;
     }
 }

@@ -1,4 +1,4 @@
-package com.dealership.inventory.internal;
+package com.dealership.inventory.internal.validation;
 
 import com.dealership.inventory.AttributeDef;
 import com.dealership.shared.ValidationException;
@@ -16,7 +16,7 @@ import org.springframework.stereotype.Component;
  * compile-time model would otherwise guarantee.
  */
 @Component
-class AttributeSchemaValidator {
+public class AttributeSchemaValidator {
 
     private static final Pattern KEY_PATTERN = Pattern.compile("^[a-z][a-z0-9_]{0,49}$");
     private static final Set<String> TYPES = Set.of("number", "string", "boolean", "enum");
@@ -27,7 +27,7 @@ class AttributeSchemaValidator {
             "enum", Set.of("select"));
     private static final Set<String> REQUIRED_LABEL_LANGUAGES = Set.of("en", "de");
 
-    void validate(List<AttributeDef> schema) {
+    public void validate(List<AttributeDef> schema) {
         if (schema == null) {
             throw new ValidationException("attributeSchema must not be null");
         }
@@ -51,7 +51,7 @@ class AttributeSchemaValidator {
         }
     }
 
-    void validateTypeLabels(Map<String, String> labels) {
+    public void validateTypeLabels(Map<String, String> labels) {
         List<String> errors = new ArrayList<>();
         validateLabels(labels, "type", errors);
         if (!errors.isEmpty()) {
