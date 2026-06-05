@@ -3,6 +3,7 @@ import Link from "next/link";
 import { getLocale, getTranslations } from "next-intl/server";
 import { ImageOff } from "lucide-react";
 import { Card, CardContent } from "@/components/ui/card";
+import { CompareToggle } from "./compare-toggle";
 import { StatusBadge } from "./status-badge";
 import { formatPrice } from "@/lib/format";
 import type { CatalogVehicle } from "@/lib/types";
@@ -38,6 +39,9 @@ export async function VehicleCard({
             <StatusBadge status={vehicle.status}>
               {t(`status${vehicle.status}`)}
             </StatusBadge>
+          </div>
+          <div className="absolute right-3 top-3">
+            <CompareToggle id={vehicle.id} />
           </div>
         </div>
         <CardContent className="grid gap-1 px-4 pb-4">
