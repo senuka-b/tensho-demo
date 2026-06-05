@@ -6,6 +6,9 @@ const BACKEND_URL = process.env.BACKEND_URL ?? "http://localhost:8080";
 const nextConfig: NextConfig = {
   reactCompiler: true,
   output: "standalone",
+  images: {
+    remotePatterns: [{ protocol: "https", hostname: "picsum.photos" }],
+  },
   // Proxy API calls to the backend so the httpOnly accessToken cookie is
   // first-party — no CORS-with-credentials setup needed.
   async rewrites() {
