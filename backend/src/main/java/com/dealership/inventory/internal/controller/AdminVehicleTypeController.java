@@ -5,6 +5,7 @@ import com.dealership.inventory.internal.dto.CreateVehicleTypeRequest;
 import com.dealership.inventory.internal.dto.UpdateVehicleTypeRequest;
 import com.dealership.inventory.internal.service.VehicleTypeService;
 import jakarta.validation.Valid;
+import lombok.RequiredArgsConstructor;
 import org.springframework.http.HttpStatus;
 import org.springframework.web.bind.annotation.DeleteMapping;
 import org.springframework.web.bind.annotation.PathVariable;
@@ -21,13 +22,10 @@ import org.springframework.web.bind.annotation.RestController;
  */
 @RestController
 @RequestMapping("/api/v1/admin/vehicle-types")
+@RequiredArgsConstructor
 class AdminVehicleTypeController {
 
     private final VehicleTypeService service;
-
-    AdminVehicleTypeController(VehicleTypeService service) {
-        this.service = service;
-    }
 
     @PostMapping
     @ResponseStatus(HttpStatus.CREATED)

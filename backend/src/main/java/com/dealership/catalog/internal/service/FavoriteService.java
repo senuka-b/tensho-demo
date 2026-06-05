@@ -1,40 +1,18 @@
 package com.dealership.catalog.internal.service;
 
 import com.dealership.catalog.internal.dto.CatalogVehicle;
-import com.dealership.catalog.internal.repository.FavoriteRepository;
-import com.dealership.shared.NotFoundException;
 import java.util.List;
-import org.springframework.stereotype.Service;
-import org.springframework.transaction.annotation.Transactional;
 
-@Service
-@Transactional
-public class FavoriteService {
+/**
+ * A customer's saved vehicles.
+ */
+public interface FavoriteService {
 
-    private final FavoriteRepository repository;
+    void add(long userId, long vehicleId);
 
-    FavoriteService(FavoriteRepository repository) {
-        this.repository = repository;
-    }
+    void remove(long userId, long vehicleId);
 
-    public void add(long userId, long vehicleId) {
-        if (!repository.vehicleExists(vehicleId)) {
-            throw new NotFoundException("Vehicle " + vehicleId + " does not exist");
-        }
-        repository.add(userId, vehicleId);
-    }
+    List<Long> ids(long userId);
 
-    public void remove(long userId, long vehicleId) {
-        repository.remove(userId, vehicleId);
-    }
-
-    @Transactional(readOnly = true)
-    public List<Long> ids(long userId) {
-        return repository.findVehicleIds(userId);
-    }
-
-    @Transactional(readOnly = true)
-    public List<CatalogVehicle> vehicles(long userId) {
-        return repository.findVehicles(userId);
-    }
+    List<CatalogVehicle> vehicles(long userId);
 }

@@ -14,6 +14,10 @@ import jakarta.persistence.Table;
 import jakarta.persistence.Version;
 import java.time.OffsetDateTime;
 import java.util.Map;
+import lombok.AccessLevel;
+import lombok.Getter;
+import lombok.NoArgsConstructor;
+import lombok.Setter;
 import org.hibernate.annotations.CreationTimestamp;
 import org.hibernate.annotations.JdbcTypeCode;
 import org.hibernate.annotations.UpdateTimestamp;
@@ -21,6 +25,8 @@ import org.hibernate.type.SqlTypes;
 
 @Entity
 @Table(name = "vehicle")
+@Getter
+@NoArgsConstructor(access = AccessLevel.PROTECTED)
 public class Vehicle {
 
     @Id
@@ -31,26 +37,33 @@ public class Vehicle {
     @JoinColumn(name = "type_id")
     private VehicleType type;
 
+    @Setter
     @Column(nullable = false, length = 100)
     private String brand;
 
+    @Setter
     @Column(nullable = false, length = 100)
     private String model;
 
+    @Setter
     @Column(nullable = false)
     private int year;
 
+    @Setter
     @Column(name = "price_cents", nullable = false)
     private long priceCents;
 
+    @Setter
     @Enumerated(EnumType.STRING)
     @Column(nullable = false, length = 20)
     private VehicleStatus status = VehicleStatus.AVAILABLE;
 
+    @Setter
     @JdbcTypeCode(SqlTypes.JSON)
     @Column(nullable = false)
     private Map<String, Object> attributes;
 
+    @Setter
     @Column(name = "image_url")
     private String imageUrl;
 
@@ -66,9 +79,6 @@ public class Vehicle {
     @Column(name = "updated_at", nullable = false)
     private OffsetDateTime updatedAt;
 
-    protected Vehicle() {
-    }
-
     public Vehicle(VehicleType type, String brand, String model, int year, long priceCents,
             Map<String, Object> attributes, String imageUrl) {
         this.type = type;
@@ -78,81 +88,5 @@ public class Vehicle {
         this.priceCents = priceCents;
         this.attributes = attributes;
         this.imageUrl = imageUrl;
-    }
-
-    public Long getId() {
-        return id;
-    }
-
-    public VehicleType getType() {
-        return type;
-    }
-
-    public String getBrand() {
-        return brand;
-    }
-
-    public void setBrand(String brand) {
-        this.brand = brand;
-    }
-
-    public String getModel() {
-        return model;
-    }
-
-    public void setModel(String model) {
-        this.model = model;
-    }
-
-    public int getYear() {
-        return year;
-    }
-
-    public void setYear(int year) {
-        this.year = year;
-    }
-
-    public long getPriceCents() {
-        return priceCents;
-    }
-
-    public void setPriceCents(long priceCents) {
-        this.priceCents = priceCents;
-    }
-
-    public VehicleStatus getStatus() {
-        return status;
-    }
-
-    public void setStatus(VehicleStatus status) {
-        this.status = status;
-    }
-
-    public Map<String, Object> getAttributes() {
-        return attributes;
-    }
-
-    public void setAttributes(Map<String, Object> attributes) {
-        this.attributes = attributes;
-    }
-
-    public String getImageUrl() {
-        return imageUrl;
-    }
-
-    public void setImageUrl(String imageUrl) {
-        this.imageUrl = imageUrl;
-    }
-
-    public long getVersion() {
-        return version;
-    }
-
-    public OffsetDateTime getCreatedAt() {
-        return createdAt;
-    }
-
-    public OffsetDateTime getUpdatedAt() {
-        return updatedAt;
     }
 }
