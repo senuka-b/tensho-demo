@@ -1,14 +1,10 @@
-package com.dealership.inventory.internal;
+package com.dealership.inventory.internal.controller;
 
-import com.dealership.inventory.AttributeDef;
 import com.dealership.inventory.VehicleTypeInfo;
+import com.dealership.inventory.internal.dto.CreateVehicleTypeRequest;
+import com.dealership.inventory.internal.dto.UpdateVehicleTypeRequest;
+import com.dealership.inventory.internal.service.VehicleTypeService;
 import jakarta.validation.Valid;
-import jakarta.validation.constraints.NotBlank;
-import jakarta.validation.constraints.NotEmpty;
-import jakarta.validation.constraints.NotNull;
-import jakarta.validation.constraints.Pattern;
-import java.util.List;
-import java.util.Map;
 import org.springframework.http.HttpStatus;
 import org.springframework.web.bind.annotation.DeleteMapping;
 import org.springframework.web.bind.annotation.PathVariable;
@@ -31,18 +27,6 @@ class AdminVehicleTypeController {
 
     AdminVehicleTypeController(VehicleTypeService service) {
         this.service = service;
-    }
-
-    record CreateVehicleTypeRequest(
-            @NotBlank @Pattern(regexp = "^[a-z][a-z0-9-]{0,49}$",
-                    message = "must be kebab-case, e.g. 'electric-car'") String typeKey,
-            @NotEmpty Map<String, String> labels,
-            @NotNull List<AttributeDef> attributeSchema) {
-    }
-
-    record UpdateVehicleTypeRequest(
-            @NotEmpty Map<String, String> labels,
-            @NotNull List<AttributeDef> attributeSchema) {
     }
 
     @PostMapping

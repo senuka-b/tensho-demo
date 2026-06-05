@@ -1,4 +1,4 @@
-package com.dealership.identity.internal;
+package com.dealership.identity.internal.config;
 
 import org.springframework.context.annotation.Bean;
 import org.springframework.context.annotation.Configuration;

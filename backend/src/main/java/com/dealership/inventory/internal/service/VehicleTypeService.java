@@ -1,8 +1,11 @@
-package com.dealership.inventory.internal;
+package com.dealership.inventory.internal.service;
 
 import com.dealership.inventory.AttributeDef;
 import com.dealership.inventory.InventoryApi;
 import com.dealership.inventory.VehicleTypeInfo;
+import com.dealership.inventory.internal.entity.VehicleType;
+import com.dealership.inventory.internal.repository.VehicleTypeRepository;
+import com.dealership.inventory.internal.validation.AttributeSchemaValidator;
 import com.dealership.shared.ConflictException;
 import com.dealership.shared.NotFoundException;
 import java.util.List;
@@ -20,9 +23,9 @@ import org.springframework.transaction.annotation.Transactional;
  */
 @Service
 @Transactional
-class VehicleTypeService implements InventoryApi {
+public class VehicleTypeService implements InventoryApi {
 
-    static final String CACHE_NAME = "vehicle-types";
+    public static final String CACHE_NAME = "vehicle-types";
 
     private final VehicleTypeRepository repository;
     private final AttributeSchemaValidator validator;
@@ -46,7 +49,7 @@ class VehicleTypeService implements InventoryApi {
     }
 
     @CacheEvict(value = CACHE_NAME, allEntries = true)
-    VehicleTypeInfo create(String typeKey, Map<String, String> labels, List<AttributeDef> attributeSchema) {
+    public VehicleTypeInfo create(String typeKey, Map<String, String> labels, List<AttributeDef> attributeSchema) {
         validator.validateTypeLabels(labels);
         validator.validate(attributeSchema);
         if (repository.existsByTypeKey(typeKey)) {
@@ -57,7 +60,7 @@ class VehicleTypeService implements InventoryApi {
     }
 
     @CacheEvict(value = CACHE_NAME, allEntries = true)
-    VehicleTypeInfo update(Long id, Map<String, String> labels, List<AttributeDef> attributeSchema) {
+    public VehicleTypeInfo update(Long id, Map<String, String> labels, List<AttributeDef> attributeSchema) {
         validator.validateTypeLabels(labels);
         validator.validate(attributeSchema);
         VehicleType type = repository.findById(id)
@@ -68,7 +71,7 @@ class VehicleTypeService implements InventoryApi {
     }
 
     @CacheEvict(value = CACHE_NAME, allEntries = true)
-    void delete(Long id) {
+    public void delete(Long id) {
         VehicleType type = repository.findById(id)
                 .orElseThrow(() -> new NotFoundException("Vehicle type " + id + " does not exist"));
         repository.delete(type);

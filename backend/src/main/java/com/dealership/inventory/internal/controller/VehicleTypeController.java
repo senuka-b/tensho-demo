@@ -1,6 +1,7 @@
-package com.dealership.inventory.internal;
+package com.dealership.inventory.internal.controller;
 
 import com.dealership.inventory.VehicleTypeInfo;
+import com.dealership.inventory.internal.service.VehicleTypeService;
 import com.dealership.shared.NotFoundException;
 import java.util.List;
 import org.springframework.web.bind.annotation.GetMapping;

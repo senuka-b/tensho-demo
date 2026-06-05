@@ -1,11 +1,14 @@
-package com.dealership.shared.internal;
+package com.dealership.shared.internal.web;
 
 import com.dealership.shared.ApiException;
+import com.dealership.shared.ValidationException;
 import java.util.LinkedHashMap;
 import java.util.Map;
 import org.springframework.dao.DataIntegrityViolationException;
 import org.springframework.http.HttpStatus;
 import org.springframework.http.ProblemDetail;
+import org.springframework.http.converter.HttpMessageNotReadableException;
+import org.springframework.orm.ObjectOptimisticLockingFailureException;
 import org.springframework.web.bind.MethodArgumentNotValidException;
 import org.springframework.web.bind.annotation.ExceptionHandler;
 import org.springframework.web.bind.annotation.RestControllerAdvice;
@@ -21,6 +24,9 @@ class GlobalExceptionHandler {
         ProblemDetail problem = ProblemDetail.forStatus(ex.status());
         problem.setTitle(ex.title());
         problem.setDetail(ex.getMessage());
+        if (ex instanceof ValidationException validation && !validation.errors().isEmpty()) {
+            problem.setProperty("errors", validation.errors());
+        }
         return problem;
     }
 
@@ -36,6 +42,14 @@ class GlobalExceptionHandler {
         return problem;
     }
 
+    @ExceptionHandler(ObjectOptimisticLockingFailureException.class)
+    ProblemDetail handleOptimisticLock(ObjectOptimisticLockingFailureException ex) {
+        ProblemDetail problem = ProblemDetail.forStatus(HttpStatus.CONFLICT);
+        problem.setTitle("Conflict");
+        problem.setDetail("The resource was modified by someone else — reload and retry");
+        return problem;
+    }
+
     @ExceptionHandler(DataIntegrityViolationException.class)
     ProblemDetail handleDataIntegrity(DataIntegrityViolationException ex) {
         ProblemDetail problem = ProblemDetail.forStatus(HttpStatus.CONFLICT);
@@ -44,8 +58,8 @@ class GlobalExceptionHandler {
         return problem;
     }
 
-    @ExceptionHandler(org.springframework.http.converter.HttpMessageNotReadableException.class)
-    ProblemDetail handleUnreadableBody(org.springframework.http.converter.HttpMessageNotReadableException ex) {
+    @ExceptionHandler(HttpMessageNotReadableException.class)
+    ProblemDetail handleUnreadableBody(HttpMessageNotReadableException ex) {
         ProblemDetail problem = ProblemDetail.forStatus(HttpStatus.BAD_REQUEST);
         problem.setTitle("Invalid request");
         problem.setDetail("Request body is not readable: malformed JSON or wrong field types");
