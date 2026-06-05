@@ -1,0 +1,44 @@
+{
+  "common": {
+    "appName": "Dealership",
+    "loading": "Wird geladen…",
+    "error": "Etwas ist schiefgelaufen. Bitte erneut versuchen.",
+    "retry": "Erneut versuchen",
+    "save": "Speichern",
+    "cancel": "Abbrechen",
+    "delete": "Löschen",
+    "edit": "Bearbeiten",
+    "back": "Zurück"
+  },
+  "nav": {
+    "vehicles": "Fahrzeuge",
+    "compare": "Vergleichen",
+    "admin": "Verwaltung",
+    "login": "Anmelden",
+    "register": "Registrieren",
+    "logout": "Abmelden",
+    "favorites": "Favoriten"
+  },
+  "home": {
+    "badge": "Elektroautos · Lastenräder",
+    "title": "Ihr nächstes Fahrzeug, elektrisch",
+    "subtitle": "Entdecken und vergleichen Sie Elektroautos und Lastenräder — alle Preise inkl. 19 % MwSt.",
+    "cta": "Fahrzeuge entdecken"
+  },
+  "auth": {
+    "loginTitle": "Willkommen zurück",
+    "loginSubtitle": "Melden Sie sich an",
+    "registerTitle": "Konto erstellen",
+    "registerSubtitle": "Registrieren Sie sich, um Favoriten zu speichern",
+    "email": "E-Mail",
+    "password": "Passwort",
+    "loginButton": "Anmelden",
+    "registerButton": "Registrieren",
+    "noAccount": "Noch kein Konto?",
+    "haveAccount": "Bereits ein Konto?",
+    "invalidCredentials": "Ungültige E-Mail oder ungültiges Passwort",
+    "emailTaken": "Ein Konto mit dieser E-Mail existiert bereits",
+    "registered": "Konto erstellt — Sie können sich jetzt anmelden",
+    "passwordHint": "Mindestens 8 Zeichen"
+  }
+}
