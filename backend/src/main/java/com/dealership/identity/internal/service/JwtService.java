@@ -1,6 +1,6 @@
 package com.dealership.identity.internal.service;
 
-import com.dealership.identity.internal.dto.UserPrincipal;
+import com.dealership.identity.UserPrincipal;
 import java.nio.charset.StandardCharsets;
 import java.security.MessageDigest;
 import java.time.Duration;
@@ -16,7 +16,7 @@ import org.springframework.stereotype.Service;
 import tools.jackson.databind.ObjectMapper;
 
 /**
- * Minimal HS256 JWT implementation — sign and verify only, no third-party JWT
+ * Minimal HS256 JWT implementation â€” sign and verify only, no third-party JWT
  * dependency. Tokens carry the user id, email and role; expiry is checked on
  * every parse. Signatures are compared constant-time.
  */

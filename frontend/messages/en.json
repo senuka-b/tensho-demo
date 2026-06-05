@@ -56,6 +56,14 @@
     "next": "Next",
     "pageOf": "Page {page} of {total}"
   },
+  "favorites": {
+    "title": "Favorites",
+    "empty": "No favorites yet — tap the heart on a vehicle to save it.",
+    "emptyCta": "Browse vehicles",
+    "add": "Save to favorites",
+    "remove": "Remove from favorites",
+    "loginRequired": "Log in to save favorites"
+  },
   "compare": {
     "title": "Compare vehicles",
     "empty": "Select at least two vehicles to compare.",

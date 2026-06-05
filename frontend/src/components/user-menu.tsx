@@ -49,6 +49,9 @@ export function UserMenu() {
       <DropdownMenuContent align="end">
         <DropdownMenuLabel>{user.email}</DropdownMenuLabel>
         <DropdownMenuSeparator />
+        <DropdownMenuItem asChild>
+          <Link href="/favorites">{t("favorites")}</Link>
+        </DropdownMenuItem>
         {user.role === "ADMIN" && (
           <DropdownMenuItem asChild>
             <Link href="/admin/vehicles">{t("admin")}</Link>
