@@ -1,0 +1,44 @@
+{
+  "common": {
+    "appName": "Dealership",
+    "loading": "Loading…",
+    "error": "Something went wrong. Please try again.",
+    "retry": "Retry",
+    "save": "Save",
+    "cancel": "Cancel",
+    "delete": "Delete",
+    "edit": "Edit",
+    "back": "Back"
+  },
+  "nav": {
+    "vehicles": "Vehicles",
+    "compare": "Compare",
+    "admin": "Admin",
+    "login": "Log in",
+    "register": "Sign up",
+    "logout": "Log out",
+    "favorites": "Favorites"
+  },
+  "home": {
+    "badge": "Electric cars · Cargo bikes",
+    "title": "Your next vehicle, electrified",
+    "subtitle": "Browse, compare and find your next electric car or cargo bike — all prices include 19% VAT.",
+    "cta": "Explore vehicles"
+  },
+  "auth": {
+    "loginTitle": "Welcome back",
+    "loginSubtitle": "Log in to your account",
+    "registerTitle": "Create an account",
+    "registerSubtitle": "Sign up to save favorites and more",
+    "email": "Email",
+    "password": "Password",
+    "loginButton": "Log in",
+    "registerButton": "Sign up",
+    "noAccount": "No account yet?",
+    "haveAccount": "Already have an account?",
+    "invalidCredentials": "Invalid email or password",
+    "emailTaken": "An account with this email already exists",
+    "registered": "Account created — you can log in now",
+    "passwordHint": "At least 8 characters"
+  }
+}

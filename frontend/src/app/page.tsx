@@ -1,22 +1,28 @@
-export default function Home() {
+import Link from "next/link";
+import { getTranslations } from "next-intl/server";
+import { ArrowRight } from "lucide-react";
+import { Button } from "@/components/ui/button";
+
+export default async function Home() {
+  const t = await getTranslations("home");
+
   return (
     <main className="flex flex-1 flex-col items-center justify-center gap-6 p-8">
       <span className="rounded-full bg-accent px-4 py-1 text-sm font-medium text-accent-foreground">
-        Electric cars · Cargo bikes
+        {t("badge")}
       </span>
-      <h1 className="text-center text-4xl font-semibold tracking-tight">
-        Dealership
+      <h1 className="max-w-2xl text-balance text-center text-4xl font-semibold tracking-tight sm:text-5xl">
+        {t("title")}
       </h1>
-      <p className="max-w-md text-center text-muted-foreground">
-        Browse, compare and find your next vehicle. Vehicle catalog coming
-        soon.
+      <p className="max-w-md text-balance text-center text-muted-foreground">
+        {t("subtitle")}
       </p>
-      <button
-        type="button"
-        className="rounded-md bg-primary px-5 py-2.5 text-sm font-medium text-primary-foreground transition-colors hover:bg-primary/90 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-ring"
-      >
-        Explore vehicles
-      </button>
+      <Button size="lg" asChild>
+        <Link href="/vehicles">
+          {t("cta")}
+          <ArrowRight className="size-4" />
+        </Link>
+      </Button>
     </main>
   );
 }
