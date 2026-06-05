@@ -24,3 +24,7 @@ Thumbs.db
 .env
 .env.local
 *.local
+
+# Markdown — only the root README is tracked
+*.md
+!/README.md
