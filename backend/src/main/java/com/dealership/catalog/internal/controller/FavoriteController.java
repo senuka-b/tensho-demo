@@ -4,6 +4,7 @@ import com.dealership.catalog.internal.dto.CatalogVehicle;
 import com.dealership.catalog.internal.service.FavoriteService;
 import com.dealership.identity.UserPrincipal;
 import java.util.List;
+import lombok.RequiredArgsConstructor;
 import org.springframework.http.HttpStatus;
 import org.springframework.security.core.annotation.AuthenticationPrincipal;
 import org.springframework.web.bind.annotation.DeleteMapping;
@@ -20,13 +21,10 @@ import org.springframework.web.bind.annotation.RestController;
  */
 @RestController
 @RequestMapping("/api/v1/favorites")
+@RequiredArgsConstructor
 class FavoriteController {
 
     private final FavoriteService service;
-
-    FavoriteController(FavoriteService service) {
-        this.service = service;
-    }
 
     @GetMapping
     List<CatalogVehicle> list(@AuthenticationPrincipal UserPrincipal principal) {
