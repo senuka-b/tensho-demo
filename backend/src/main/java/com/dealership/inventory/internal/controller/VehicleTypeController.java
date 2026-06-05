@@ -4,6 +4,7 @@ import com.dealership.inventory.VehicleTypeInfo;
 import com.dealership.inventory.internal.service.VehicleTypeService;
 import com.dealership.shared.NotFoundException;
 import java.util.List;
+import lombok.RequiredArgsConstructor;
 import org.springframework.web.bind.annotation.GetMapping;
 import org.springframework.web.bind.annotation.PathVariable;
 import org.springframework.web.bind.annotation.RequestMapping;
@@ -15,13 +16,10 @@ import org.springframework.web.bind.annotation.RestController;
  */
 @RestController
 @RequestMapping("/api/v1/vehicle-types")
+@RequiredArgsConstructor
 class VehicleTypeController {
 
     private final VehicleTypeService service;
-
-    VehicleTypeController(VehicleTypeService service) {
-        this.service = service;
-    }
 
     @GetMapping
     List<VehicleTypeInfo> getAll() {

@@ -10,12 +10,17 @@ import jakarta.persistence.Table;
 import java.time.OffsetDateTime;
 import java.util.List;
 import java.util.Map;
+import lombok.Getter;
+import lombok.NoArgsConstructor;
+import lombok.Setter;
 import org.hibernate.annotations.CreationTimestamp;
 import org.hibernate.annotations.JdbcTypeCode;
 import org.hibernate.type.SqlTypes;
 
 @Entity
 @Table(name = "vehicle_type")
+@Getter
+@NoArgsConstructor(access = lombok.AccessLevel.PROTECTED)
 public class VehicleType {
 
     @Id
@@ -25,10 +30,12 @@ public class VehicleType {
     @Column(name = "type_key", nullable = false, unique = true, length = 50)
     private String typeKey;
 
+    @Setter
     @JdbcTypeCode(SqlTypes.JSON)
     @Column(nullable = false)
     private Map<String, String> labels;
 
+    @Setter
     @JdbcTypeCode(SqlTypes.JSON)
     @Column(name = "attribute_schema", nullable = false)
     private List<AttributeDef> attributeSchema;
@@ -37,40 +44,9 @@ public class VehicleType {
     @Column(name = "created_at", nullable = false, updatable = false)
     private OffsetDateTime createdAt;
 
-    protected VehicleType() {
-    }
-
     public VehicleType(String typeKey, Map<String, String> labels, List<AttributeDef> attributeSchema) {
         this.typeKey = typeKey;
         this.labels = labels;
         this.attributeSchema = attributeSchema;
-    }
-
-    public Long getId() {
-        return id;
-    }
-
-    public String getTypeKey() {
-        return typeKey;
-    }
-
-    public Map<String, String> getLabels() {
-        return labels;
-    }
-
-    public void setLabels(Map<String, String> labels) {
-        this.labels = labels;
-    }
-
-    public List<AttributeDef> getAttributeSchema() {
-        return attributeSchema;
-    }
-
-    public void setAttributeSchema(List<AttributeDef> attributeSchema) {
-        this.attributeSchema = attributeSchema;
-    }
-
-    public OffsetDateTime getCreatedAt() {
-        return createdAt;
     }
 }

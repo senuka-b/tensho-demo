@@ -1,14 +1,14 @@
 package com.dealership.identity.internal.controller;
 
+import com.dealership.identity.UserPrincipal;
+import com.dealership.identity.internal.config.SecurityProperties;
 import com.dealership.identity.internal.dto.LoginRequest;
 import com.dealership.identity.internal.dto.RegisterRequest;
-import com.dealership.identity.UserPrincipal;
 import com.dealership.identity.internal.dto.UserResponse;
 import com.dealership.identity.internal.service.AuthService;
 import com.dealership.identity.internal.web.JwtCookieAuthenticationFilter;
 import jakarta.validation.Valid;
-import java.time.Duration;
-import org.springframework.beans.factory.annotation.Value;
+import lombok.RequiredArgsConstructor;
 import org.springframework.http.HttpHeaders;
 import org.springframework.http.HttpStatus;
 import org.springframework.http.ResponseCookie;
@@ -23,19 +23,15 @@ import org.springframework.web.bind.annotation.RestController;
 
 /**
  * Cookie-based authentication: login sets the JWT as an httpOnly
- * {@code accessToken} cookie (never in the response body); logout clears it.
+ * {@code accessToken} cookie (never in the body); logout clears it.
  */
 @RestController
 @RequestMapping("/api/v1/auth")
+@RequiredArgsConstructor
 class AuthController {
 
     private final AuthService authService;
-    private final Duration cookieMaxAge;
-
-    AuthController(AuthService authService, @Value("${app.security.jwt-expiry}") Duration cookieMaxAge) {
-        this.authService = authService;
-        this.cookieMaxAge = cookieMaxAge;
-    }
+    private final SecurityProperties properties;
 
     @PostMapping("/register")
     @ResponseStatus(HttpStatus.CREATED)
@@ -51,7 +47,7 @@ class AuthController {
                 .secure(false) // dev/prototype: enable behind TLS
                 .path("/")
                 .sameSite("Lax")
-                .maxAge(cookieMaxAge)
+                .maxAge(properties.jwtExpiry())
                 .build();
         return ResponseEntity.ok()
                 .header(HttpHeaders.SET_COOKIE, cookie.toString())
