@@ -21,6 +21,7 @@ import org.springframework.test.web.servlet.MockMvc;
 @SpringBootTest
 @AutoConfigureMockMvc
 @Import(TestcontainersConfiguration.class)
+@org.springframework.security.test.context.support.WithMockUser(roles = "ADMIN")
 class VehicleCrudIntegrationTests {
 
     private static final Pattern ID_PATTERN = Pattern.compile("\"id\":(\\d+)");
