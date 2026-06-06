@@ -7,7 +7,10 @@ const nextConfig: NextConfig = {
   reactCompiler: true,
   output: "standalone",
   images: {
-    remotePatterns: [{ protocol: "https", hostname: "picsum.photos" }],
+    remotePatterns: [
+      { protocol: "https", hostname: "picsum.photos" },
+      { protocol: "https", hostname: "upload.wikimedia.org" },
+    ],
   },
   // Proxy API calls to the backend so the httpOnly accessToken cookie is
   // first-party — no CORS-with-credentials setup needed.
